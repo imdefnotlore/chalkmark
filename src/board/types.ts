@@ -14,7 +14,7 @@ export type Tool =
 
 export type Backing = "plain" | "squared" | "lined" | "dots";
 
-export type Author = "student" | "teacher";
+type Author = "student" | "teacher";
 
 export type Tag = "check" | "lesson";
 
@@ -29,7 +29,7 @@ export interface Stroke {
   points: Point[];
 }
 
-export interface Wipe {
+interface Wipe {
   kind: "wipe";
   id: string;
   row: string;

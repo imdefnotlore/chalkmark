@@ -72,7 +72,7 @@ Press **Teacher**, choose **My API key** and paste one from the [Claude Console]
 
 ### What gets sent
 
-Marking a question sends that question and a picture of its part of the board. Your background is never sent. The connection to the desktop app only listens on your own computer, and other websites can't reach it.
+Marking a question sends that question and a picture of its part of the board. Your background is never sent. The connection to the desktop app only listens on your own computer and turns away requests from other websites.
 
 Marking can be wrong. Check anything that matters.
 
@@ -98,7 +98,7 @@ npm test
 npm run typecheck
 ```
 
-`src/board` draws the board, `src/look` handles backgrounds, `src/teacher` talks to the API, `src/bridge` and `server` connect the desktop app, `src/tools` holds the calculator and graph, and `src/ui` is the interface. Issues and pull requests are welcome.
+`src/board` draws the board, `src/look` handles backgrounds, `src/teacher` talks to the API, `src/bridge` and `server` connect the desktop app, `src/tools` holds the calculator and graph, and `src/ui` is the interface. See [CONTRIBUTING.md](CONTRIBUTING.md) to help out.
 
 ## Licence
 

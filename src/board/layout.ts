@@ -9,7 +9,7 @@ export const MIN_WORK = 200;
 export const DEFAULT_WORK = 280;
 export const SCRATCH = "scratch";
 export const SIZES = [4, 7, 12];
-export const SCRATCH_HEIGHT = 900;
+const SCRATCH_HEIGHT = 900;
 export const BOARD_FONT = '"Edu AU VIC WA NT Hand Variable", "Segoe Print", cursive';
 
 export interface Row {

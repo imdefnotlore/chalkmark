@@ -65,7 +65,7 @@ interface Gesture {
 const TEXT_SIZE = 32;
 const DRAW_SPEED = 0.9;
 
-export const eraserSize = (size: number) => 18 + size * 5;
+const eraserSize = (size: number) => 18 + size * 5;
 
 export function clampView(view: View, rows: Row[], size: { width: number; height: number }): View {
   const spanX = size.width / view.scale;

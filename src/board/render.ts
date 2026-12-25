@@ -74,7 +74,7 @@ export function drawQuestion(ctx: CanvasRenderingContext2D, row: Row, scale: num
   });
 }
 
-export function drawLabel(ctx: CanvasRenderingContext2D, label: Label, scale: number) {
+function drawLabel(ctx: CanvasRenderingContext2D, label: Label, scale: number) {
   ctx.textBaseline = "alphabetic";
   ctx.textAlign = "left";
   ctx.font = `500 ${label.size}px ${BOARD_FONT}`;

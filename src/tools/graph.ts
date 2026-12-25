@@ -9,7 +9,7 @@ export interface Plot {
   to: number;
 }
 
-export const GRAPH_WIDTH = 520;
+const GRAPH_WIDTH = 520;
 export const GRAPH_HEIGHT = 360;
 
 export function niceStep(span: number, target: number): number {

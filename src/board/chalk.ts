@@ -1,7 +1,7 @@
 import { getStroke } from "perfect-freehand";
 import type { ChalkColor, Point } from "./types";
 
-export const CHALK: Record<ChalkColor, string> = {
+const CHALK: Record<ChalkColor, string> = {
   white: "#f1f0ea",
   yellow: "#f7df72",
   pink: "#f59aae",
@@ -59,7 +59,7 @@ export function chalkFill(
 
 const outlines = new WeakMap<Point[], Map<number, Path2D>>();
 
-export function outline(points: Point[], size: number, live = false): Path2D {
+function outline(points: Point[], size: number, live = false): Path2D {
   let sizes = outlines.get(points);
   const cached = sizes?.get(size);
   if (cached && !live) return cached;

@@ -40,7 +40,7 @@ export function arrow(x1: number, y1: number, x2: number, y2: number): Point[][]
   return [polyline([[x1, y1], [x2, y2]]), polyline([wing(1), [x2, y2], wing(-1)])];
 }
 
-export function snap(x1: number, y1: number, x2: number, y2: number): [number, number] {
+function snap(x1: number, y1: number, x2: number, y2: number): [number, number] {
   const step = Math.PI / 12;
   const angle = Math.round(Math.atan2(y2 - y1, x2 - x1) / step) * step;
   const length = Math.hypot(x2 - x1, y2 - y1);

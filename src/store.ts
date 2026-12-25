@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { DEFAULT_WORK, MIN_WORK, SCRATCH } from "./board/layout";
-import type { Backing, Board, Mark, Question, Reply, Result, Tag } from "./board/types";
+import type { Backing, Board, Mark, Question, Reply, Result } from "./board/types";
 import { load, save } from "./storage";
 
 export interface Doc {
@@ -10,7 +10,7 @@ export interface Doc {
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
-export const newBoard = (name: string): Board => ({
+const newBoard = (name: string): Board => ({
   id: uid(),
   name,
   backing: "plain",
@@ -287,4 +287,3 @@ export function parseBoard(raw: string): Board {
   };
 }
 
-export type { Tag };

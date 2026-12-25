@@ -41,4 +41,3 @@ export const QuestionsSchema = z.object({ questions: z.array(z.string()) });
 
 export type Drawing = z.infer<typeof DrawingSchema>;
 export type Check = z.infer<typeof CheckSchema>;
-export type Lesson = z.infer<typeof LessonSchema>;

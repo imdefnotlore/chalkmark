@@ -14,7 +14,7 @@ export interface Problem {
 
 const STRIP = 440;
 
-export const usesDesktop = (settings: Settings, connected = isConnected()) =>
+const usesDesktop = (settings: Settings, connected = isConnected()) =>
   connected && (settings.use === "desktop" || !settings.key);
 
 export function useTeacher(settings: Settings) {
