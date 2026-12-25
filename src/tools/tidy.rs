@@ -28,20 +28,21 @@ pub fn tidy_maths(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut rest = text;
     while let Some(c) = rest.chars().next() {
-        if c == '^' {
-            if let Some((raised, used)) = power(rest) {
-                out.push_str(&raised);
-                rest = &rest[used..];
-                continue;
-            }
+        if c == '^'
+            && let Some((raised, used)) = power(rest)
+        {
+            out.push_str(&raised);
+            rest = &rest[used..];
+            continue;
         }
         let word = |c: char| c.is_alphanumeric() || c == '_';
-        if let Some(after) = rest.strip_prefix("sqrt") {
-            if !out.ends_with(word) && !after.starts_with(word) {
-                out.push('√');
-                rest = after.trim_start();
-                continue;
-            }
+        if let Some(after) = rest.strip_prefix("sqrt")
+            && !out.ends_with(word)
+            && !after.starts_with(word)
+        {
+            out.push('√');
+            rest = after.trim_start();
+            continue;
         }
         let symbols = [("<=", '≤'), (">=", '≥'), ("!=", '≠'), ("+-", '±')];
         if let Some((from, to)) = symbols.iter().find(|(from, _)| rest.starts_with(from)) {
