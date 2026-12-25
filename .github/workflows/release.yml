@@ -1,0 +1,38 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, name: windows-x64 }
+          - { os: windows-latest, target: aarch64-pc-windows-msvc, name: windows-arm64 }
+          - { os: macos-latest, target: aarch64-apple-darwin, name: macos-apple-silicon }
+          - { os: macos-latest, target: x86_64-apple-darwin, name: macos-intel }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, name: linux-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon-dev libwayland-dev libdbus-1-dev
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.target }}
+      - run: cargo build --locked --release --target ${{ matrix.target }}
+      - run: |
+          mkdir out
+          cp LICENSE README.md target/${{ matrix.target }}/release/chalkmark* out/ 2>/dev/null || true
+          rm -f out/*.d out/*.pdb
+          cd out
+          if [ "$RUNNER_OS" = Windows ]; then 7z a ../chalkmark-${{ matrix.name }}.zip .; else zip -r ../chalkmark-${{ matrix.name }}.zip .; fi
+      - run: gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --draft --title "Chalkmark $GITHUB_REF_NAME" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: gh release upload "$GITHUB_REF_NAME" chalkmark-${{ matrix.name }}.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

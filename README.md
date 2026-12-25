@@ -1,78 +1,71 @@
 # Chalkmark
 
-A blackboard on any background you like. Write your questions, work them out in chalk, and get them marked beside your working. When something goes wrong, the teacher circles the spot and can draw the explanation on the board.
+A blackboard that marks your work. Write a question, work it out underneath with the pens, and the marking appears beside it: a tick or a cross, the slip circled where it happened, and a hint if you want one.
 
-It connects to the Claude desktop app, so you can use it without an API key.
+![Three questions on the board, one ticked and one with the mistake circled](docs/board.png)
 
-![A question on the board with the mistake circled and the marking beside it](docs/board.jpg)
+It's a native app written in Rust, for Windows, macOS and Linux. The board and tools work offline. Marking and chat use Claude, through the Claude desktop app or your own API key.
+
+## Get it
+
+Download the file for your computer from [Releases](https://github.com/imdefnotlore/chalkmark/releases), unzip it and open Chalkmark. The downloads aren't signed yet, so Windows and macOS will ask you to confirm the first time.
+
+Or build it yourself with [Rust](https://rustup.rs):
+
+```
+cargo run --release
+```
+
+On Linux, building also needs `libxkbcommon-dev`, `libwayland-dev` and `libdbus-1-dev`.
 
 ## What it does
 
-**Your background**
-- Use your own picture, GIF or video, or one of the three built in
-- The buttons and panels take their colour from it
-- Darken or blur it until your chalk is easy to read
-
 **The board**
-- Draw with chalk, a mouse, a finger or a pressure-sensitive pen
-- Type anywhere, with maths symbols (`x^2` becomes x²)
-- Lines, arrows, rectangles, ellipses, and an eraser that leaves a little dust
-- Plain, squared, lined or dotted board, zoom, undo, and as many boards as you like
+- Seven pens in three widths, with pen pressure, an eraser, and typing anywhere on the board
+- Lines, arrows, boxes and circles
+- Maths tidies itself as you type, so `x^2` becomes x²
+- As many pages as you like, all saved on your computer
 
 **Questions**
-- Write or paste them, one per line
-- Read them from a photo of a worksheet
-- Have some set for you on a topic
+- Type them, or paste a list
+- Add a photo or PDF of a question paper and have it written out in order
+- Ask for questions on a topic
 
 **Marking**
-- Mark one question or all of them
-- See what the teacher read, and correct it if it misread your writing
-- Ask for a hint, a worked explanation on the board, or anything else
-- Mark yourself, which needs no key
+- See what was read from your handwriting, and correct it if it's wrong
+- Get a hint, or have the answer worked through on the board with drawings
+- Ask anything else about a question, or chat in the Claude tab
+
+**Your background**
+- Any colour, picture, GIF or video, darkened until your writing is easy to read
+- Plain, squared, lined or dotted
+- Video needs [ffmpeg](https://ffmpeg.org) installed
 
 **Tools**
-- Calculator, graph plotter, timer, unit converter, formulas, and a dice, coin and name picker
-- Save as a picture, print, or save a copy to open on another computer
+- Calculator, unit converter, formulas, graphs drawn on the board, timer, stopwatch, and a random picker
+- Save a page as a picture, or save a copy to open on another computer
 
-## Run it
-
-You need [Node.js](https://nodejs.org) 22 or newer.
-
-```
-npm install
-npm run build
-npm start
-```
-
-Your browser opens the board at http://127.0.0.1:5350. Boards and backgrounds are saved in that browser.
-
-## Get it marked
-
-The board and tools work on their own. For marking, hints and drawing, pick one of these.
+## Connect Claude
 
 ### With the Claude desktop app
 
-1. Run `npm run connect`. This adds Chalkmark to the Claude app's settings and keeps a backup of them.
-2. Quit the Claude app fully, then open it again.
-3. In a chat, say **"Open my Chalkmark board"**.
+1. In Chalkmark, press **Claude**, then **Connect**. This adds Chalkmark to the Claude app's settings and keeps a backup of them.
+2. Quit the Claude app fully and open it again.
+3. In a chat, say **"Watch my Chalkmark board"**.
 
-Then ask for what you want: "Mark question 2", "Put 5 questions about fractions on my board", "Draw me a diagram for question 3".
-
-Say **"Watch my Chalkmark board"** to have the Mark, Hint, Show me and Ask buttons go to that chat. Watching uses up your Claude plan's limits, so tell it to stop when you're done.
-
-`npm run disconnect` removes it. If port 5350 is taken, set `CHALKMARK_PORT` for both the Claude app and `npm start`.
+The buttons on the board now go to that chat. You can also ask it directly: "Mark question 2", "Put 5 questions about gravitation on my board", "Draw a diagram for question 3". Watching uses your Claude plan's limits, so tell it to stop when you're done.
 
 ### With your own API key
 
-Press **Teacher**, choose **My API key** and paste one from the [Claude Console](https://platform.claude.com/settings/keys). Anthropic bills your account for what you use. Opus 5.6, the default model, needs an account with 30-day data retention.
+Press **Claude** and paste a key from the [Claude Console](https://platform.claude.com/settings/keys). Anthropic bills your account for what you use.
 
-- The key goes from your browser to Anthropic and nowhere else.
-- It is forgotten when you close the tab, unless you tick **Remember the key on this device**. Then it stays in that browser's storage, so don't tick it on a shared computer.
-- Never put a key in the code. `npm test` fails if it finds one.
+- The key is kept in your system's password store and is only sent to Anthropic.
+- Opus 5.6, the default model, needs an account with 30-day data retention.
+- If the chosen model turns a request down, Anthropic may answer it with another Claude model. Haiku doesn't do this.
 
 ### What gets sent
 
-Marking a question sends that question and a picture of its part of the board. Your background is never sent. The connection to the desktop app only listens on your own computer and turns away requests from other websites.
+Marking a question sends that question and a picture of its part of the board, never your background. The connection to the desktop app stays on your own computer and is protected by a token.
 
 Marking can be wrong. Check anything that matters.
 
@@ -80,26 +73,16 @@ Marking can be wrong. Check anything that matters.
 
 | Key | Does |
 | --- | --- |
-| `C` `E` `T` | Chalk, eraser, type |
-| `L` `A` `R` `O` | Line, arrow, rectangle, ellipse |
-| `Shift` while drawing | Straight angles, squares and circles |
-| `1` to `6` | Chalk colour |
-| `[` `]` | Thinner, thicker |
-| `H`, or hold `Space` | Move the board |
-| `+` `-` `0` | Zoom in, out, fit |
-| `N` | Add questions |
+| `P` `E` `T` `L` | Pen, eraser, type, line |
+| `1` to `7` | Pen colour |
+| `Page Up` `Page Down` | Scroll |
 | `Ctrl+Z` `Ctrl+Y` | Undo, redo |
+| `Esc` | Close a panel |
 
-## Working on it
+## Help out
 
-```
-npm run dev
-npm test
-npm run typecheck
-```
-
-`src/board` draws the board, `src/look` handles backgrounds, `src/teacher` talks to the API, `src/bridge` and `server` connect the desktop app, `src/tools` holds the calculator and graph, and `src/ui` is the interface. See [CONTRIBUTING.md](CONTRIBUTING.md) to help out.
+Contributions are welcome, including first ones. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the code is laid out, and the [good first issues](https://github.com/imdefnotlore/chalkmark/labels/good%20first%20issue) for somewhere to start.
 
 ## Licence
 
-[MIT](LICENSE), copyright 2026 Gloomhaus. The fonts, Edu AU VIC WA NT Hand and Atkinson Hyperlegible Next, use the SIL Open Font License.
+[MIT](LICENSE), copyright 2026 Gloomhaus. The fonts, Kalam, Hind and STIX Two, use the SIL Open Font License.

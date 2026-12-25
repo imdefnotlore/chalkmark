@@ -4,8 +4,8 @@ Please report a security problem privately, through **Security**, **Report a vul
 
 These matter most:
 
-- An API key leaving the browser for anywhere other than Anthropic
-- A website reaching the board through the local server on port 5350
+- An API key ending up anywhere other than the system password store and Anthropic
+- Another program or website controlling the board without its token
 - A saved board or background that runs code when it's opened
 
 Only the latest version gets fixes.

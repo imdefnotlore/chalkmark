@@ -1,28 +1,47 @@
 # Contributing
 
-Bug reports, ideas and pull requests are welcome.
+Bug reports, ideas and pull requests are welcome. If you haven't contributed to a project before, this is a fine place to start.
 
 ## Set up
 
+Install [Rust](https://rustup.rs), then:
+
 ```
-npm install
-npm run dev
+cargo run
+cargo test
 ```
 
-The board opens at http://localhost:5340. To work on the Claude desktop connection, run `npm run build` and `npm start` instead, which serves the built app at http://127.0.0.1:5350.
+Set `CHALKMARK_HOME` to an empty folder to keep your own boards out of the way while you work.
+
+## Where things are
+
+| Folder | Holds |
+| --- | --- |
+| `src/board` | Questions, marks, layout, the eraser, undo and saving |
+| `src/app` | The window: canvas, toolbar, marking column, panels and backgrounds |
+| `src/claude` | What Claude is told, the tools it can use, and the API conversation |
+| `src/link` | The connection to the Claude desktop app |
+| `src/tools` | Calculator, graphs, units and formulas |
+
+## Easy places to start
+
+- Add formulas or units in `src/tools`
+- Add a board colour in `src/app/panels.rs`
+- Add a shape in `src/board/shapes.rs`
 
 ## Before you open a pull request
 
 ```
-npm run build
-npm test
+cargo fmt
+cargo clippy --all-targets
+cargo test
 ```
 
 - Keep one change to a pull request, and say what it fixes.
-- Add a test when you change the calculator, the board file format, the teacher or the server.
-- Check anything visual on a bright background and a dark one, and at phone width.
-- Never commit an API key. The tests look for one.
+- Add a test when you change how something behaves.
+- For anything visual, include a picture. `CHALKMARK_SHOTS=some/folder cargo test` saves one of each screen.
+- Never commit an API key.
 
 ## Reporting a bug
 
-Say what you did, what you expected and what happened, with your browser and operating system. If a board shows the problem, attach a copy from **Save**, **Save a copy**. Look through it first, since it contains everything you wrote.
+Say what you did, what you expected and what happened, with your operating system. If a page shows the problem, attach a copy from **Save**, **Save a copy to share**. Look through it first, since it contains everything on the page.
