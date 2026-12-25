@@ -8,9 +8,7 @@ It's a native app written in Rust, for Windows, macOS and Linux. The board and t
 
 ## Get it
 
-Download the file for your computer from [Releases](https://github.com/imdefnotlore/chalkmark/releases), unzip it and open Chalkmark. The downloads aren't signed yet, so Windows and macOS will ask you to confirm the first time.
-
-Or build it yourself with [Rust](https://rustup.rs):
+Ready-made downloads are on the way. For now, build it with [Rust](https://rustup.rs):
 
 ```
 cargo run --release
